@@ -16,5 +16,5 @@
     JOIN {{ ref('DIM_ORDER_ITEMS') }}    oi  ON o.order_id = oi.order_id
     LEFT JOIN {{ ref('DIM_PRODUCTS') }}  p ON oi.product_id = p.product_id
     LEFT JOIN {{ ref('DIM_SHIPMENTS') }} s ON S.ORDER_ID = o.ORDER_ID  -- DIM_SHIPMENTS
-    LEFT JOIN {{ ref('DIM_WAREHOUSE') }} w ON w.WAREHOUSE_ID = s.WAREHOUSE_ID  -- DIM_WAREHOUSE
+    LEFT JOIN {{ ref('DIM_WAREHOUSES') }} w ON w.WAREHOUSE_ID = s.WAREHOUSE_ID  -- DIM_WAREHOUSE
     LEFT JOIN {{ ref('DIM_SUPPLIERS') }} sp ON sp.SUPPLIER_ID = p.SUPPLIER_ID 
